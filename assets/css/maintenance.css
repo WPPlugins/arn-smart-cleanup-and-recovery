@@ -1,0 +1,24 @@
+/*
+ * Emergency maintenance page: the page visitors see while a restore runs
+ * (ARNSMTCLARC_Emergency_Maintenance_Mode::maybe_render_maintenance()).
+ */
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f7fbfa;
+    color: #14221d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.arnsmtclarc-maintenance-box {
+    max-width: 560px;
+    background: #fff;
+    border: 1px solid #dce8e4;
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+}

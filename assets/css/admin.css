@@ -1,0 +1,1565 @@
+/*
+ * ============================================================
+ * TABLE OF CONTENTS
+ * ============================================================
+ *   1. Design Tokens
+ *   2. Base / WP Admin Overrides
+ *   3. Buttons
+ *   4. Badges
+ *   5. Cards & Section Heads
+ *   6. Hero + Health Ring
+ *   7. Grid Utilities
+ *   8. Tabs
+ *   9. Alerts
+ *  10. Empty State
+ *  12. Operation Flow
+ *  14. Confirm Modal
+ *  15. Risk Accents & Status Dots
+ *  16. Responsive
+ * ============================================================
+ */
+
+/* ============================================================
+   1. Design Tokens
+   ============================================================ */
+
+:root {
+  --arnsmtclarc-primary:         #635fc7;
+  --arnsmtclarc-primary-light:   #eeedfb;
+  --arnsmtclarc-primary-dark:    #4b47a3;
+  /* Heading color - separate from --arnsmtclarc-primary (used for buttons/accents). */
+  --arnsmtclarc-heading:         #554fd0;
+
+  --arnsmtclarc-success:         #2fa56f;
+  --arnsmtclarc-success-light:   #e3f5ec;
+
+  --arnsmtclarc-warning:         #d99836;
+  --arnsmtclarc-warning-light:   #fff4df;
+
+  --arnsmtclarc-error:           #d94f5c;
+  --arnsmtclarc-error-light:     #fcebed;
+
+  --arnsmtclarc-info:            #4e73c9;
+  --arnsmtclarc-info-light:      #e8eefb;
+
+  --arnsmtclarc-bg:              #f4f6fb;
+  --arnsmtclarc-surface:         #ffffff;
+  --arnsmtclarc-border:          #e2e7f2;
+  --arnsmtclarc-divider:         #eef1f7;
+
+  --arnsmtclarc-bg-soft:          #fdfdfd;
+  --arnsmtclarc-border-soft:      #dde1ea;
+
+  --arnsmtclarc-text:            #1f2430;
+  --arnsmtclarc-text-secondary:  #445066;
+  --arnsmtclarc-text-muted:      #7e889a;
+
+  --arnsmtclarc-font:            'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --arnsmtclarc-shadow-xs:       0 1px 2px rgba(0, 0, 0, .06);
+  --arnsmtclarc-shadow-sm:       0 1px 3px rgba(0, 0, 0, .10);
+  --arnsmtclarc-shadow-primary:  0 2px 3px rgba(99, 95, 199, .30);
+
+  --arnsmtclarc-radius-sm:       6px;
+  --arnsmtclarc-radius-md:       10px;
+  --arnsmtclarc-radius-lg:       14px;
+  --arnsmtclarc-radius-xl:       20px;
+  --arnsmtclarc-radius-pill:     999px;
+
+  --arnsmtclarc-space-2:         8px;
+  --arnsmtclarc-space-3:         12px;
+  --arnsmtclarc-space-4:         16px;
+
+  --arnsmtclarc-transition:      160ms ease;
+}
+
+/* ============================================================
+   2. Base / WP Admin Overrides
+   ============================================================ */
+
+.arnsmtclarc-page-wrap,
+.arnsmtclarc-page-wrap * {
+  box-sizing: border-box;
+}
+
+/* Single source of truth for page width/centering - the topbar and the
+   module body both render at width:100% inside this one wrap, instead of
+   each independently declaring its own max-width and risking misalignment
+   between the two (see includes/core/admin-router.php render_callback). */
+.arnsmtclarc-page-wrap {
+  max-width: 1400px;
+  margin: 20px auto;
+}
+
+.arnsmtclarc-module {
+  width: 100%;
+  /* Cancel WP core's own .wrap margin (this div also carries "wrap" for
+     WP admin-notice placement) - alignment now comes only from
+     .arnsmtclarc-page-wrap above, not from two different margin sources. */
+  margin: 0;
+  font-family: var(--arnsmtclarc-font);
+  color: var(--arnsmtclarc-text);
+}
+
+.arnsmtclarc-topbar-wrap {
+  width: 100%;
+  margin: 0 0 20px;
+  font-family: var(--arnsmtclarc-font);
+}
+
+.arnsmtclarc-module button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ============================================================
+   3. Buttons
+   ============================================================ */
+
+.arnsmtclarc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--arnsmtclarc-radius-pill);
+  border: 1.5px solid var(--arnsmtclarc-primary);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  transition: all var(--arnsmtclarc-transition);
+}
+
+.arnsmtclarc-btn.is-primary {
+  color: #fff;
+  background: var(--arnsmtclarc-primary);
+  box-shadow: var(--arnsmtclarc-shadow-primary);
+}
+
+.arnsmtclarc-btn.is-primary:hover:not(:disabled) {
+  background: var(--arnsmtclarc-primary-dark);
+  transform: translateY(-1px);
+}
+
+.arnsmtclarc-btn.is-outline {
+  color: var(--arnsmtclarc-primary);
+  background: #fff;
+}
+
+.arnsmtclarc-btn.is-outline:hover:not(:disabled) {
+  background: var(--arnsmtclarc-primary-light);
+}
+
+.arnsmtclarc-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.arnsmtclarc-btn.is-danger-soft {
+  color: var(--arnsmtclarc-error);
+  background: var(--arnsmtclarc-error-light);
+  border-color: transparent;
+}
+
+.arnsmtclarc-btn.is-danger-soft:hover:not(:disabled) {
+  background: rgba(234, 84, 85, .18);
+}
+
+.arnsmtclarc-btn-sm {
+  padding: 6px 13px;
+  font-size: 12px;
+}
+
+/* ============================================================
+   4. Badges
+   ============================================================ */
+
+.arnsmtclarc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--arnsmtclarc-radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.arnsmtclarc-badge-success { color: var(--arnsmtclarc-success); background: var(--arnsmtclarc-success-light); }
+.arnsmtclarc-badge-warning { color: var(--arnsmtclarc-warning); background: var(--arnsmtclarc-warning-light); }
+.arnsmtclarc-badge-error { color: var(--arnsmtclarc-error);   background: var(--arnsmtclarc-error-light);   }
+.arnsmtclarc-badge-info { color: var(--arnsmtclarc-info);    background: var(--arnsmtclarc-info-light);    }
+.arnsmtclarc-badge-muted { color: var(--arnsmtclarc-text-secondary); background: var(--arnsmtclarc-divider); }
+
+/* ============================================================
+   5. Cards & Section Heads
+   ============================================================ */
+
+.arnsmtclarc-card {
+  background: var(--arnsmtclarc-surface);
+  border: 1px solid var(--arnsmtclarc-border);
+  border-radius: var(--arnsmtclarc-radius-xl);
+  box-shadow: var(--arnsmtclarc-shadow-sm);
+  padding: 0;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.arnsmtclarc-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 13px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--arnsmtclarc-divider);
+}
+
+.arnsmtclarc-section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.arnsmtclarc-section-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--arnsmtclarc-text-muted);
+  max-width: 560px;
+}
+
+.arnsmtclarc-inline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arnsmtclarc-action-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arnsmtclarc-coming-soon {
+  white-space: nowrap;
+}
+
+.arnsmtclarc-icon-box {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: var(--arnsmtclarc-radius-md);
+  color: var(--arnsmtclarc-primary);
+  background: var(--arnsmtclarc-primary-light);
+  overflow: hidden;
+}
+
+/* Percentage-based so the icon scales with whatever size the box is given
+   (class default or inline style), instead of a fixed pixel size. */
+.arnsmtclarc-icon-box img,
+.arnsmtclarc-icon {
+  width: 62%;
+  height: 62%;
+  display: block;
+  object-fit: contain;
+}
+
+/* Tone variants for .arnsmtclarc-icon-box - icon SVGs use a fixed dark
+   stroke (not currentColor), so they stay legible against any tint. */
+.arnsmtclarc-icon-box.is-success { background: var(--arnsmtclarc-success-light); }
+.arnsmtclarc-icon-box.is-warning { background: var(--arnsmtclarc-warning-light); }
+.arnsmtclarc-icon-box.is-error { background: var(--arnsmtclarc-error-light); }
+.arnsmtclarc-icon-box.is-info { background: var(--arnsmtclarc-info-light); }
+.arnsmtclarc-icon-box.is-muted { background: var(--arnsmtclarc-divider); }
+
+/* Applies to every h2 inside .arnsmtclarc-card, including nested tab-panel
+   headings (module-shell.php's arnsmtclarc_render_module_tabs() renders
+   inside .arnsmtclarc-card-body, so this descendant selector still reaches
+   it without needing a separate direct-child rule). */
+.arnsmtclarc-card h2 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--arnsmtclarc-heading);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.arnsmtclarc-card h3 {
+  margin: 10px 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+/* .arnsmtclarc-section-head is a flex row (h2 + a badge/hint/action on the
+   same line) - the h2's own bottom margin would just make that one flex
+   item taller than its siblings, so the row's own padding-bottom carries
+   the spacing there instead. */
+.arnsmtclarc-section-head h2 {
+  margin-bottom: 0;
+}
+
+.arnsmtclarc-card-body {
+  padding: 18px 20px;
+}
+
+/* Cards that still just use a bare h2 (no icon box wired up yet) keep
+   comfortable padding instead of looking like a stray heading. */
+.arnsmtclarc-card > h2:first-child {
+  margin: 18px 20px 10px;
+}
+
+/* ============================================================
+   6. Hero + Health Ring
+   ============================================================ */
+
+.arnsmtclarc-hero {
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  background: var(--arnsmtclarc-surface);
+  border: 1px solid var(--arnsmtclarc-border);
+  border-radius: var(--arnsmtclarc-radius-xl);
+  box-shadow: var(--arnsmtclarc-shadow-sm);
+}
+
+.arnsmtclarc-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.arnsmtclarc-hero-title-block {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.arnsmtclarc-kicker {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  color: var(--arnsmtclarc-primary);
+  background: var(--arnsmtclarc-primary-light);
+  border-radius: var(--arnsmtclarc-radius-pill);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.arnsmtclarc-hero h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.3px;
+}
+
+.arnsmtclarc-hero-desc {
+  max-width: 620px;
+  margin-top: 4px;
+  color: var(--arnsmtclarc-text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.arnsmtclarc-hero-top .arnsmtclarc-btn {
+  flex: 0 0 auto;
+}
+
+/* Queue Progress and the metric strip share one row; flex-wrap alone
+   handles narrow screens, no separate @media rule needed. */
+.arnsmtclarc-hero-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--arnsmtclarc-divider);
+}
+
+/* The growing element in .arnsmtclarc-hero-status-row; the metric strip is
+   flex: 0 0 auto with margin-left: auto, which pushes it to the right. */
+.arnsmtclarc-queue-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
+}
+
+.arnsmtclarc-queue-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--arnsmtclarc-text-secondary);
+  white-space: nowrap;
+}
+
+.arnsmtclarc-progress-track {
+  flex: 1 1 160px;
+  height: 8px;
+  min-width: 100px;
+  background: var(--arnsmtclarc-divider);
+  border-radius: var(--arnsmtclarc-radius-pill);
+  overflow: hidden;
+}
+
+.arnsmtclarc-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--arnsmtclarc-success);
+  border-radius: var(--arnsmtclarc-radius-pill);
+  transition: width .3s ease;
+}
+
+/* Striped animation while a job is genuinely in progress (0 < percent < 100)
+   - admin.js toggles .is-active based on the real percent. */
+.arnsmtclarc-progress-bar.is-active {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .35) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .35) 50%, rgba(255, 255, 255, .35) 75%, transparent 75%, transparent);
+  background-size: 18px 18px;
+  animation: arnsmtclarc-progress-stripes 1s linear infinite;
+}
+
+@keyframes arnsmtclarc-progress-stripes{
+  from { background-position: 0 0; }
+  to   { background-position: 18px 0; }
+}
+
+.arnsmtclarc-queue-status {
+  font-size: 12px;
+  color: var(--arnsmtclarc-text-muted);
+  white-space: nowrap;
+}
+
+.arnsmtclarc-hero-metric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 18px;
+  border-left: 1px solid var(--arnsmtclarc-divider);
+}
+
+.arnsmtclarc-hero-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 18px;
+  border-left: 1px solid var(--arnsmtclarc-divider);
+  font-size: 12px;
+}
+
+.arnsmtclarc-hero-metric:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.arnsmtclarc-hero-metric span { color: var(--arnsmtclarc-text-muted); }
+.arnsmtclarc-hero-metric strong { color: var(--arnsmtclarc-text); font-size: 13px; }
+
+/* Ring thickness = .arnsmtclarc-ring::before's inset (gap between the outer
+   conic-gradient circle and the inner white disc). */
+.arnsmtclarc-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--arnsmtclarc-primary) 0 0, var(--arnsmtclarc-divider) 0 100%);
+}
+
+.arnsmtclarc-ring::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: var(--arnsmtclarc-shadow-xs);
+}
+
+.arnsmtclarc-ring strong,
+.arnsmtclarc-ring small {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.arnsmtclarc-ring strong { font-size: 16px; transform: translateY(-4px); color: var(--arnsmtclarc-text); }
+.arnsmtclarc-ring small { font-size: 8px; color: var(--arnsmtclarc-text-muted); transform: translateY(10px); }
+
+.arnsmtclarc-ring.is-good strong { color: var(--arnsmtclarc-success); }
+.arnsmtclarc-ring.is-warning strong { color: var(--arnsmtclarc-warning); }
+.arnsmtclarc-ring.is-critical strong { color: var(--arnsmtclarc-error); }
+.arnsmtclarc-ring.is-idle strong { color: var(--arnsmtclarc-text-muted); }
+
+/* ============================================================
+   7. Grid Utilities
+   ============================================================ */
+
+.arnsmtclarc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--arnsmtclarc-space-3);
+  margin-bottom: 16px;
+}
+
+.arnsmtclarc-grid-1 {
+  grid-template-columns: 1fr;
+}
+
+.arnsmtclarc-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.arnsmtclarc-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.arnsmtclarc-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.arnsmtclarc-grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.arnsmtclarc-grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.arnsmtclarc-grid-7 {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* Dashboard Intelligence Center: arnsmtclarc-detail-list rows laid out as a
+   grid (Health Breakdown 5-up, Smart Suggestions 3-up) instead of one row
+   per item - each <li> switches from a spread-out row to a stacked card so
+   label/badge don't fight for width in a narrow column. */
+.arnsmtclarc-detail-list.arnsmtclarc-grid-2 > li,
+.arnsmtclarc-detail-list.arnsmtclarc-grid-3 > li,
+.arnsmtclarc-detail-list.arnsmtclarc-grid-5 > li,
+.arnsmtclarc-detail-list.arnsmtclarc-grid-6 > li {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   8a2. Module / scope-picker cards (Cleanup Launcher)
+   ============================================================ */
+.arnsmtclarc-module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--arnsmtclarc-bg-soft);
+  border: 1px solid var(--arnsmtclarc-border-soft);
+  border-radius: var(--arnsmtclarc-radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--arnsmtclarc-transition);
+}
+
+.arnsmtclarc-module-card:hover {
+  border-color: var(--arnsmtclarc-primary);
+  box-shadow: var(--arnsmtclarc-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.arnsmtclarc-module-card-centered {
+  align-items: center;
+  text-align: center;
+}
+
+.arnsmtclarc-module-card-centered .arnsmtclarc-segmented-bar {
+  width: 100%;
+}
+
+/* Groups a card's leading content (icon+title+desc, or icon+title+count+bar)
+   into one flex item, so .arnsmtclarc-module-card's justify-content:
+   space-between only separates that group from a trailing button - not
+   every direct child individually. */
+.arnsmtclarc-module-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.arnsmtclarc-module-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+  color: var(--arnsmtclarc-text);
+}
+
+.arnsmtclarc-module-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+.arnsmtclarc-module-foot {
+  font-size: 12px;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+.arnsmtclarc-module-foot strong {
+  color: var(--arnsmtclarc-text);
+  font-size: 15px;
+}
+
+/* ============================================================
+   8a1. Gauges (semi-circle KPI, Noteflow-referenced - Dashboard pilot)
+   ============================================================ */
+
+.arnsmtclarc-gauge-card {
+  align-items: center;
+  /* Overrides .arnsmtclarc-module-card's space-between (that's for cards
+     with a trailing button pinned to the bottom) - this card has no
+     button, its 3 children should just stay grouped together. */
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.arnsmtclarc-gauge-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.arnsmtclarc-gauge-value {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.arnsmtclarc-gauge-value strong {
+  font-size: 20px;
+  color: var(--arnsmtclarc-text);
+}
+
+.arnsmtclarc-gauge-trend {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.arnsmtclarc-gauge-trend.is-success { color: var(--arnsmtclarc-success); }
+.arnsmtclarc-gauge-trend.is-error { color: var(--arnsmtclarc-error); }
+.arnsmtclarc-gauge-trend.is-muted { color: var(--arnsmtclarc-text-muted); }
+
+.arnsmtclarc-overall-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.arnsmtclarc-overall-score strong {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--arnsmtclarc-text);
+}
+
+.arnsmtclarc-overall-score small {
+  font-size: 13px;
+  color: var(--arnsmtclarc-text-muted);
+}
+
+.arnsmtclarc-overall-score-trend {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.arnsmtclarc-overall-score-trend.is-success { color: var(--arnsmtclarc-success); }
+.arnsmtclarc-overall-score-trend.is-error { color: var(--arnsmtclarc-error); }
+.arnsmtclarc-overall-score-trend.is-muted { color: var(--arnsmtclarc-text-muted); }
+
+.arnsmtclarc-overall-score-caption {
+  font-size: 12px;
+  color: var(--arnsmtclarc-text-muted);
+}
+
+/* ============================================================
+   8b. Record Panels (page-built lists outside the Findings area)
+   ============================================================ */
+
+.arnsmtclarc-record-panel {
+  margin-bottom: 16px;
+}
+
+.arnsmtclarc-record-head {
+  margin-bottom: 20px;
+  font-size: 13px;
+  padding: 15px 20px;
+  background: #f1f1f1;
+  border-radius: 15px;
+}
+
+.arnsmtclarc-detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.arnsmtclarc-detail-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 15px;
+  background: #fff;
+  border: 1px solid var(--arnsmtclarc-divider);
+  border-radius: var(--arnsmtclarc-radius-md);
+}
+
+.arnsmtclarc-detail-list > li > div:first-child {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  grid-auto-flow: column;
+}
+
+.arnsmtclarc-detail-list strong {
+  font-size: 14px;
+  color: var(--arnsmtclarc-text);
+}
+
+.arnsmtclarc-detail-list span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+.arnsmtclarc-detail-list small {
+  font-size: 12px;
+  color: var(--arnsmtclarc-text-muted);
+}
+
+.arnsmtclarc-collapse > summary {
+  list-style: none;
+}
+
+.arnsmtclarc-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+
+.arnsmtclarc-collapse > summary::after {
+  content: "\25BE";
+  float: right;
+  color: var(--arnsmtclarc-text-muted);
+  transition: transform var(--arnsmtclarc-transition);
+}
+
+.arnsmtclarc-collapse:not([open]) > summary::after {
+  transform: rotate(-90deg);
+}
+
+.arnsmtclarc-findings-group {
+  border: 1px solid var(--arnsmtclarc-divider);
+  border-radius: var(--arnsmtclarc-radius-md);
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.arnsmtclarc-findings-group:last-child {
+  margin-bottom: 0;
+}
+
+.arnsmtclarc-findings-group[open] > summary {
+  border-bottom: 1px solid var(--arnsmtclarc-divider);
+  margin-bottom: 8px;
+}
+
+.arnsmtclarc-findings-group .arnsmtclarc-detail-list {
+  padding-bottom: 12px;
+}
+
+.arnsmtclarc-findings-category {
+  margin: 0 0 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--arnsmtclarc-divider);
+}
+
+.arnsmtclarc-findings-category:last-child {
+  margin-bottom: 12px;
+}
+
+.arnsmtclarc-findings-category > summary {
+  font-size: 13px;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+.arnsmtclarc-findings-category[open] > summary {
+  margin-bottom: 6px;
+}
+
+.arnsmtclarc-findings-group > summary.arnsmtclarc-section-head {
+  padding: 10px 12px;
+  border: 0;
+  cursor: pointer;
+}
+
+.arnsmtclarc-findings-category > summary.arnsmtclarc-section-head {
+  padding: 8px 12px;
+  border: 0;
+  cursor: pointer;
+}
+
+.arnsmtclarc-findings-count {
+  margin-left: 8px;
+}
+
+.arnsmtclarc-findings-category .arnsmtclarc-findings-count {
+  margin-left: 6px;
+}
+
+/* ============================================================
+   8c. Form Fields (Settings / Backup forms)
+   ============================================================ */
+
+.arnsmtclarc-field-row {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  max-width: 420px;
+}
+
+.arnsmtclarc-field-row label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+.arnsmtclarc-field-row input[type="text"],
+.arnsmtclarc-field-row input[type="number"],
+.arnsmtclarc-field-row input[type="email"],
+.arnsmtclarc-field-row input[type="url"],
+.arnsmtclarc-field-row select,
+.arnsmtclarc-field-row textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--arnsmtclarc-border);
+  border-radius: var(--arnsmtclarc-radius-sm);
+  font-size: 13px;
+  color: var(--arnsmtclarc-text);
+  background: #fff;
+}
+
+.arnsmtclarc-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--arnsmtclarc-text);
+}
+
+.arnsmtclarc-toggle-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--arnsmtclarc-border);
+  border: 1px solid var(--arnsmtclarc-border);
+  cursor: pointer;
+  transition: background var(--arnsmtclarc-transition), border-color var(--arnsmtclarc-transition);
+}
+
+.arnsmtclarc-toggle-row input[type="checkbox"]::before {
+  content: none !important;
+}
+
+.arnsmtclarc-toggle-row input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+  transition: transform var(--arnsmtclarc-transition);
+}
+
+.arnsmtclarc-toggle-row input[type="checkbox"]:checked {
+  background: var(--arnsmtclarc-primary);
+  border-color: var(--arnsmtclarc-primary);
+}
+
+.arnsmtclarc-toggle-row input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+}
+
+/* ============================================================
+   8. Tabs (pill style)
+   ============================================================ */
+
+.arnsmtclarc-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 5px;
+  background: var(--arnsmtclarc-bg);
+  border-radius: var(--arnsmtclarc-radius-pill);
+  justify-content: center;
+  /* Fills the row (flex item of .arnsmtclarc-tabs-row) so the pill bar
+     keeps its full-width, centered look exactly like before actions
+     existed - when an 'actions' sibling is present it just shrinks to
+     make room, still centered within what's left. */
+  flex: 1 1 auto;
+}
+
+/* Wraps the tab pill nav + the active tab's optional 'actions' (a filter
+   strip, a single refresh/generate button) on the same line - saves the
+   full line those controls used to take up inside the panel body. */
+.arnsmtclarc-tabs-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.arnsmtclarc-tabs-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arnsmtclarc-tab {
+  padding: 8px 16px;
+  border-radius: var(--arnsmtclarc-radius-pill);
+  color: var(--arnsmtclarc-text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--arnsmtclarc-transition);
+}
+
+.arnsmtclarc-tab:hover {
+  color: var(--arnsmtclarc-primary);
+}
+
+.arnsmtclarc-tab.is-active {
+  color: var(--arnsmtclarc-primary);
+  background: var(--arnsmtclarc-surface);
+  box-shadow: var(--arnsmtclarc-shadow-sm);
+}
+
+.arnsmtclarc-tab-panel ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.arnsmtclarc-tab-panel li {
+  padding: 10px 14px;
+  background: #fbfcff;
+  border: 1px solid var(--arnsmtclarc-divider);
+  border-radius: var(--arnsmtclarc-radius-md);
+  font-size: 13px;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+/* ============================================================
+   9. Alerts
+   ============================================================ */
+
+/**
+ * `.arnsmtclarc-alert` supports both a plain `<span>message</span>` body and
+ * the richer icon+title+desc+action+close structure rendered by
+ * arnsmtclarc_render_alert() (module-shell.php) - both share this one block.
+ */
+.arnsmtclarc-alert {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: var(--arnsmtclarc-radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 20px 0px;
+}
+
+.arnsmtclarc-alert-info { color: #07899a; background: var(--arnsmtclarc-info-light);    border-color: rgba(0, 207, 232, .28); }
+
+.arnsmtclarc-alert-warning { color: #a65d12; background: var(--arnsmtclarc-warning-light); border-color: rgba(255, 159, 67, .28); }
+
+.arnsmtclarc-alert-close {
+  flex: 0 0 auto;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .55;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 15px;
+}
+
+.arnsmtclarc-alert-close:hover { opacity: 1; }
+
+.arnsmtclarc-status-ok { color: var(--arnsmtclarc-success); font-weight: 600; }
+.arnsmtclarc-status-pending { color: var(--arnsmtclarc-warning); font-weight: 600; }
+
+.arnsmtclarc-segmented-bar {
+  display: flex;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: var(--arnsmtclarc-radius-pill);
+  overflow: hidden;
+  background: var(--arnsmtclarc-divider);
+}
+
+.arnsmtclarc-segment { display: block; height: 100%; }
+.arnsmtclarc-segment.is-error { background: var(--arnsmtclarc-error); }
+.arnsmtclarc-segment.is-warning { background: var(--arnsmtclarc-warning); }
+.arnsmtclarc-segment.is-info { background: var(--arnsmtclarc-info); }
+.arnsmtclarc-segment.is-success { background: var(--arnsmtclarc-success); }
+.arnsmtclarc-segment.is-muted { background: var(--arnsmtclarc-text-muted); }
+
+.arnsmtclarc-segmented-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+.arnsmtclarc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--arnsmtclarc-text-secondary);
+}
+
+.arnsmtclarc-legend-item strong { color: var(--arnsmtclarc-text); }
+
+.arnsmtclarc-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.arnsmtclarc-legend-dot.is-error { background: var(--arnsmtclarc-error); }
+.arnsmtclarc-legend-dot.is-warning { background: var(--arnsmtclarc-warning); }
+.arnsmtclarc-legend-dot.is-info { background: var(--arnsmtclarc-info); }
+.arnsmtclarc-legend-dot.is-success { background: var(--arnsmtclarc-success); }
+.arnsmtclarc-legend-dot.is-muted { background: var(--arnsmtclarc-text-muted); }
+
+/* ============================================================
+   10. Empty State
+   ============================================================ */
+
+.arnsmtclarc-empty-state {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 18px 18px 46px;
+  color: var(--arnsmtclarc-text-secondary);
+  background: var(--arnsmtclarc-bg);
+  border: 1px dashed var(--arnsmtclarc-border);
+  border-radius: var(--arnsmtclarc-radius-lg);
+  font-size: 13px;
+}
+
+.arnsmtclarc-empty-state::before {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  font-family: dashicons;
+  content: "\f348";
+  font-size: 20px;
+  line-height: 1;
+  color: var(--arnsmtclarc-text-muted);
+}
+
+.arnsmtclarc-profile-preview {
+  margin-top: 10px;
+  padding: 12px;
+  background: #f6f6f7;
+  border-radius: var(--arnsmtclarc-radius-md);
+  max-height: 260px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.arnsmtclarc-hint {
+  margin-top: 6px;
+  color: var(--arnsmtclarc-text-muted);
+  font-size: 13px;
+}
+
+.arnsmtclarc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 28px;
+  background: linear-gradient(135deg, var(--arnsmtclarc-primary), var(--arnsmtclarc-primary-dark));
+  border-radius: var(--arnsmtclarc-radius-xl);
+  box-shadow: var(--arnsmtclarc-shadow-primary);
+}
+
+.arnsmtclarc-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.arnsmtclarc-brand-text { display: block; padding: 24px 0; color: #fff; font-size: 24px; font-weight: 700; letter-spacing: .2px; line-height: 1.2; }
+
+.arnsmtclarc-top-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.arnsmtclarc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--arnsmtclarc-radius-pill);
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .3);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.arnsmtclarc-status-pill img.arnsmtclarc-icon { filter: brightness(0) invert(1); width: 14px; height: 14px; }
+
+.arnsmtclarc-status-pill:hover,
+.arnsmtclarc-status-pill.is-action:hover {
+  background: rgba(255, 255, 255, .26);
+  color: #fff;
+}
+
+.arnsmtclarc-status-pill.is-static {
+  background: rgba(255, 255, 255, .1);
+  border-style: dashed;
+}
+
+.arnsmtclarc-status-pill.is-active {
+  background: #fff;
+  border-color: #fff;
+  color: var(--arnsmtclarc-primary-dark);
+}
+
+.arnsmtclarc-status-pill.is-active img.arnsmtclarc-icon { filter: none; }
+
+.arnsmtclarc-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding: 10px 14px 0px;
+    background: var(--arnsmtclarc-surface);
+    border: 1px solid var(--arnsmtclarc-border);
+    border-radius: var(--arnsmtclarc-radius-lg);
+    overflow-x: auto;
+    justify-content: center;
+}
+
+.arnsmtclarc-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 15px 14px 20px 20px;
+  border-bottom: 2px solid transparent;
+  color: var(--arnsmtclarc-text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.arnsmtclarc-nav-link img.arnsmtclarc-icon { width: 15px; height: 15px; }
+
+.arnsmtclarc-nav-link:hover { color: var(--arnsmtclarc-primary); }
+
+.arnsmtclarc-nav-link.is-active {
+  color: var(--arnsmtclarc-primary);
+  border-bottom-color: var(--arnsmtclarc-primary);
+}
+
+/* ============================================================
+   12. Operation Flow (real - driven by ARNSMTCLARC_State_Manager::get_flow())
+   ============================================================ */
+
+.arnsmtclarc-flow-steps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.arnsmtclarc-flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--arnsmtclarc-radius-pill);
+  background: var(--arnsmtclarc-bg);
+  color: var(--arnsmtclarc-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.arnsmtclarc-flow-step.is-done { color: var(--arnsmtclarc-success); background: var(--arnsmtclarc-success-light); }
+.arnsmtclarc-flow-step.is-active { color: var(--arnsmtclarc-primary); background: var(--arnsmtclarc-primary-light); }
+.arnsmtclarc-flow-step.is-locked { opacity: .55; }
+
+.arnsmtclarc-flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .08);
+  font-size: 10px;
+}
+
+.arnsmtclarc-flow-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.arnsmtclarc-flow-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #fbfcff;
+  border: 1px solid var(--arnsmtclarc-border);
+  border-radius: var(--arnsmtclarc-radius-md);
+}
+
+.arnsmtclarc-flow-stage.is-done { border-color: rgba(47, 165, 111, .5); }
+.arnsmtclarc-flow-stage.is-active { border-color: var(--arnsmtclarc-primary); }
+.arnsmtclarc-flow-stage.is-locked { opacity: .6; }
+
+.arnsmtclarc-flow-stage p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--arnsmtclarc-text-secondary);
+  flex: 1;
+}
+
+.arnsmtclarc-flow-stage .arnsmtclarc-btn {
+  align-self: flex-start;
+}
+
+/* ============================================================
+   14. Confirm Modal
+   ============================================================ */
+
+.arnsmtclarc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 35, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+  animation: arnsmtclarc-modal-fade-in .15s ease-out;
+}
+
+.arnsmtclarc-modal-overlay[hidden] {
+  display: none;
+}
+
+.arnsmtclarc-modal {
+  background: #fff;
+  border-radius: var(--arnsmtclarc-radius-lg);
+  box-shadow: 0 20px 60px rgba(20, 20, 35, .25);
+  padding: 22px;
+  width: min(420px, calc(100vw - 32px));
+  animation: arnsmtclarc-modal-pop-in .18s ease-out;
+}
+
+.arnsmtclarc-modal-message {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--arnsmtclarc-text);
+}
+
+.arnsmtclarc-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@keyframes arnsmtclarc-modal-fade-in{
+  from { background: rgba(20, 20, 35, 0); }
+  to   { background: rgba(20, 20, 35, .5); }
+}
+
+@keyframes arnsmtclarc-modal-pop-in{
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   15. Risk Accents & Status Dots
+   ============================================================ */
+
+/* Same accent, keyed by the badge class names findings/verify/preview
+   already use (error/warning/success/info/muted) - one shared utility
+   instead of a PHP-side remap to low/medium/high everywhere. */
+.arnsmtclarc-accent-error { border-left: 3px solid var(--arnsmtclarc-error) !important; }
+.arnsmtclarc-accent-warning { border-left: 3px solid var(--arnsmtclarc-warning) !important; }
+.arnsmtclarc-accent-success { border-left: 3px solid var(--arnsmtclarc-success) !important; }
+.arnsmtclarc-accent-info { border-left: 3px solid var(--arnsmtclarc-info) !important; }
+.arnsmtclarc-accent-muted { border-left: 3px solid var(--arnsmtclarc-border) !important; }
+
+/* .arnsmtclarc-detail-list > li has border-radius on all 4 corners - left
+   enough that a plain 1px border reads fine, but a thick 3px accent
+   border gets visibly clipped at the top-left/bottom-left corners,
+   looking like a "[" bracket instead of a straight bar. Square off just
+   the left corners when an accent tone is applied to a list row. */
+.arnsmtclarc-detail-list > li.arnsmtclarc-accent-error,
+.arnsmtclarc-detail-list > li.arnsmtclarc-accent-warning,
+.arnsmtclarc-detail-list > li.arnsmtclarc-accent-success,
+.arnsmtclarc-detail-list > li.arnsmtclarc-accent-info,
+.arnsmtclarc-detail-list > li.arnsmtclarc-accent-muted {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* ============================================================
+   16a. Layout Utilities
+   (replaces repeated inline style="" attributes across admin/*.php with
+   real classes - WordPress.org plugin review flags inline CSS; the only
+   inline style= left in the codebase after this is for genuinely
+   per-render computed values with no small fixed set of options, e.g. a
+   progress bar's exact fill percentage or the health ring's conic-gradient
+   stop - not a spacing/color choice like everything below.)
+   ============================================================ */
+
+.arnsmtclarc-mt-0 { margin-top: 0; }
+.arnsmtclarc-mt-4 { margin-top: 4px; }
+.arnsmtclarc-mt-6 { margin-top: 6px; }
+.arnsmtclarc-mt-8 { margin-top: 8px; }
+.arnsmtclarc-mt-12 { margin-top: 12px; }
+.arnsmtclarc-mt-14 { margin-top: 14px; }
+.arnsmtclarc-mt-16 { margin-top: 16px; }
+
+.arnsmtclarc-mt-20 { margin-top: 20px; }
+
+.arnsmtclarc-mb-16 { margin-bottom: 16px; }
+
+.arnsmtclarc-m-0 { margin: 0; }
+.arnsmtclarc-pl-12 { padding-left: 12px; }
+
+.arnsmtclarc-justify-between { justify-content: space-between; }
+.arnsmtclarc-justify-center { justify-content: center; }
+
+/* A .arnsmtclarc-field-row normally caps at 420px (see Cards & Section
+   Heads) - this modifier lets one sit inside a grid cell and use the
+   cell's own width instead. */
+.arnsmtclarc-field-row.is-wide { max-width: none; }
+
+/* Icon + text on one line (a bare h2/legend, not the fuller
+   .arnsmtclarc-section-title-wrap layout which also carries its own gap/
+   min-width rules for a two-line title+desc block). */
+.arnsmtclarc-icon-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* .arnsmtclarc-icon-box size modifiers - default is 40px (Center card
+   headers); smaller sizes are used for tab/section sub-headers. */
+.arnsmtclarc-icon-box.is-26 { width: 26px; height: 26px; }
+.arnsmtclarc-icon-box.is-28 { width: 28px; height: 28px; }
+.arnsmtclarc-icon-box.is-30 { width: 30px; height: 30px; }
+.arnsmtclarc-icon-box.is-32 { width: 32px; height: 32px; }
+/* An icon-box sitting inside inline text flow (e.g. inside an <h2>) needs
+   inline-grid, not the block-level grid the class defaults to. */
+.arnsmtclarc-icon-box.is-inline { display: inline-grid; }
+
+/* .arnsmtclarc-record-head's default is a stacked title+desc block; this
+   modifier is the icon+title-on-the-left / action-button-on-the-right row
+   used for tab sub-headers (Setup Wizard's Ecosystem/Policy/Runtime, etc.). */
+.arnsmtclarc-record-head.is-icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/**
+ * A card's top accent stripe, keyed by the same 6 tone names used
+ * everywhere else (success/warning/error/info/primary/muted) - replaces
+ * building `style="border-top:3px solid var(--arnsmtclarc-{tone})"` by hand
+ * in PHP with a plain dynamic class name
+ * (`'arnsmtclarc-border-top-' . esc_attr($tone)`), which is not an inline
+ * style and is not flagged by plugin review tooling.
+ */
+/* Shared row shape for arnsmtclarc_render_accent_row() (module-shell.php) -
+   icon + title/sub on the left, optional badge on the right. */
+.arnsmtclarc-accent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--arnsmtclarc-border-soft);
+  border-radius: var(--arnsmtclarc-radius-md);
+}
+
+.arnsmtclarc-accent-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.arnsmtclarc-accent-row-text {
+  min-width: 0;
+}
+
+.arnsmtclarc-accent-row-text strong {
+  display: block;
+}
+
+.arnsmtclarc-border-top-primary { border-top: 3px solid var(--arnsmtclarc-primary); }
+.arnsmtclarc-border-top-success { border-top: 3px solid var(--arnsmtclarc-success); }
+.arnsmtclarc-border-top-warning { border-top: 3px solid var(--arnsmtclarc-warning); }
+.arnsmtclarc-border-top-error { border-top: 3px solid var(--arnsmtclarc-error); }
+.arnsmtclarc-border-top-info { border-top: 3px solid var(--arnsmtclarc-info); }
+.arnsmtclarc-border-top-muted { border-top: 3px solid var(--arnsmtclarc-border); }
+
+/* Same tone family, left edge instead of top - used by rows/cards that
+   already carry their own padding (module-card). Combine with
+   .arnsmtclarc-pl-12 for elements (e.g. a bare <li>) that don't. */
+.arnsmtclarc-border-left-primary { border-left: 3px solid var(--arnsmtclarc-primary); }
+.arnsmtclarc-border-left-success { border-left: 3px solid var(--arnsmtclarc-success); }
+.arnsmtclarc-border-left-warning { border-left: 3px solid var(--arnsmtclarc-warning); }
+.arnsmtclarc-border-left-error { border-left: 3px solid var(--arnsmtclarc-error); }
+.arnsmtclarc-border-left-info { border-left: 3px solid var(--arnsmtclarc-info); }
+.arnsmtclarc-border-left-muted { border-left: 3px solid var(--arnsmtclarc-border); }
+
+.arnsmtclarc-mt-2 { margin-top: 2px; }
+.arnsmtclarc-gap-8 { gap: 8px; }
+
+.arnsmtclarc-gap-12 { gap: 12px; }
+
+.arnsmtclarc-block { display: block; }
+.arnsmtclarc-inline { display: inline; }
+.arnsmtclarc-fs-12 { font-size: 12px; }
+.arnsmtclarc-fs-13 { font-size: 13px; }
+
+.arnsmtclarc-text-center { text-align: center; }
+.arnsmtclarc-text-secondary { color: var(--arnsmtclarc-text-secondary); }
+.arnsmtclarc-cursor-pointer { cursor: pointer; }
+.arnsmtclarc-items-center { align-items: center; }
+
+/* A row of inline-flex content (icon+text, icon+meta) with a chosen gap -
+   pair with .arnsmtclarc-gap-* above. */
+.arnsmtclarc-flex-row { display: flex; align-items: center; }
+
+/* Dashboard's Module Status / Quick Actions title link - the whole
+   icon+title group is clickable, styled to look like plain content. */
+.arnsmtclarc-module-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* .arnsmtclarc-section-head's default has a bottom border + fuller padding
+   (see Cards & Section Heads) - this modifier is for a bare heading row
+   with no border, used above Dashboard's Health Breakdown/Module Status/
+   Smart Suggestions/Recent Activity sections. is-plain-top adds the extra
+   top gap needed when it's not the first thing in the card. */
+.arnsmtclarc-section-head.is-plain { padding: 0 0 8px; border: 0; }
+.arnsmtclarc-section-head.is-plain-top { padding: 16px 0 8px; border: 0; }
+.arnsmtclarc-section-head.is-flush { padding: 0; border: 0; margin-bottom: 8px; }
+.arnsmtclarc-section-head.is-flush-y { padding: 8px 0; border: 0; }
+.arnsmtclarc-section-head.is-group { padding: 8px 0 4px; border: 0; }
+
+.arnsmtclarc-p-22 { padding: 22px; }
+
+/* A hint sitting directly under a toggle-row label, indented to align
+   with the label text instead of the checkbox. */
+.arnsmtclarc-hint.is-indented { margin: 0 0 0 26px; }
+/* A field-description hint immediately under a compact control - pulled
+   up to sit closer to it than the default hint spacing allows. */
+.arnsmtclarc-hint.is-tight { margin: -6px 0 0; font-size: 11px; }
+.arnsmtclarc-hint.is-tight-multi { margin: -6px 0 8px; font-size: 11px; }
+
+/* icon+text row that fills the remaining space next to a fixed-size
+   sibling (icon-box) inside a flex row. */
+.arnsmtclarc-flex-fill { min-width: 0; flex: 1 1 auto; }
+
+/* .arnsmtclarc-module-card is a centered column by default (scope/profile
+   pickers) - this modifier turns it into a left-aligned horizontal row
+   with a left accent instead of a top one (Tools' Hardening checklist). */
+.arnsmtclarc-module-card.is-row {
+  flex-direction: row;
+  align-items: flex-start;
+  border-top: none;
+}
+
+/* ============================================================
+   16. Responsive
+   ============================================================ */
+
+@media (max-width: 782px){
+  .arnsmtclarc-hero-top { flex-wrap: wrap; }
+  .arnsmtclarc-hero-status-row { gap: 12px; }
+  .arnsmtclarc-hero-metric-strip { flex-direction: column; gap: 8px; padding-left: 0; border-left: none; margin-left: 0; }
+  .arnsmtclarc-hero-metric { padding: 4px 0 !important; border-left: none !important; border-top: 1px solid var(--arnsmtclarc-divider); }
+  .arnsmtclarc-hero-metric:first-child { border-top: none; }
+  .arnsmtclarc-grid { grid-template-columns: 1fr; }
+  
+  
+}
